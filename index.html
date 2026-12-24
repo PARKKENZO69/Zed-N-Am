@@ -498,6 +498,50 @@ body.modal-open .compare-tray{display:none}
 .toast.ok{background:#175c39}
 @media(prefers-reduced-motion:reduce){.shop-menu,.shop-menu-backdrop,.gender-tab,.admin-tab{transition:none}[data-admin-section]:not([hidden]){animation:none}.admin-skel{animation:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.drawer,.overlay,.toast,.back-top,.pd-media img{transition:none}.skeleton{animation:none}}
+
+/* ---------- v7: customer profile (overview / orders / details / wishlist / account) ---------- */
+.profile-head{display:flex;gap:16px;align-items:center;margin-bottom:6px}
+.profile-avatar{flex:none;width:66px;height:66px;border-radius:999px;background:linear-gradient(145deg,var(--gold),var(--plum));color:#fffaf2;font-family:var(--serif);font-size:1.9rem;font-weight:700;display:flex;align-items:center;justify-content:center;box-shadow:var(--shadow)}
+.profile-head-main{min-width:0}
+.profile-head-main h2{overflow-wrap:anywhere}
+.profile-head-main .note{margin-bottom:2px;overflow-wrap:anywhere}
+.profile-tabs{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;background:var(--surface2);border:1px solid var(--border);border-radius:16px;padding:6px;margin:16px 0 18px}
+.profile-tab{min-height:46px;border:0;border-radius:11px;background:transparent;font:inherit;font-weight:600;font-size:.92rem;color:var(--dim);padding:8px 4px;transition:background .16s,color .16s}
+.profile-tab[aria-selected="true"]{background:var(--gold);color:#fffaf2;box-shadow:0 4px 14px rgba(169,124,47,.3)}
+@media(max-width:560px){.profile-tabs{grid-template-columns:repeat(3,1fr)}.profile-tab{font-size:.88rem;min-height:44px}.profile-avatar{width:56px;height:56px;font-size:1.6rem}}
+[data-prof-section]:not([hidden]){animation:adminIn .2s ease}
+@media(prefers-reduced-motion:reduce){[data-prof-section]:not([hidden]){animation:none}.profile-tab{transition:none}}
+.profile-stats .stat strong{font-size:1.5rem;overflow-wrap:anywhere}
+.profile-card{background:var(--surface2);border:1px solid var(--border);border-radius:14px;padding:16px 18px;margin:14px 0}
+.profile-card h3{font-family:var(--serif);color:var(--gold-dark);font-size:1.3rem;margin-bottom:6px}
+.profile-card p{color:#4a3f30;line-height:1.65}
+#accountModal .admin-actions .btn,#accountModal .profile-actions .btn{width:auto;margin-top:0;flex:1 1 auto}
+.profile-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.order-filters{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.order-filter{min-height:40px;padding:7px 14px;border-radius:999px;border:1px solid var(--border);background:var(--surface);font:inherit;font-weight:600;font-size:.9rem;color:var(--text)}
+.order-filter[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:#fffaf2}
+.my-order .order-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap}
+.my-order .order-total{font-family:var(--serif);font-size:1.25rem;color:var(--gold-dark);white-space:nowrap}
+.my-order .track-badge{font-size:.82rem;padding:4px 11px;vertical-align:2px}
+.order-thumbs{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+.order-thumbs img{width:46px;height:52px;object-fit:cover;border-radius:8px;border:1px solid var(--border)}
+.order-detail{margin-top:14px;border-top:1px solid var(--border);padding-top:12px}
+.order-item{display:flex;gap:12px;align-items:center;padding:8px 0;border-bottom:1px dashed var(--border)}
+.order-item:last-of-type{border-bottom:0}
+.order-item img{width:54px;height:62px;object-fit:cover;border-radius:9px;border:1px solid var(--border);flex:none}
+.order-item .grow{flex:1;min-width:0}
+.order-item strong{display:block;line-height:1.35}
+.order-item .line-total{font-weight:700;white-space:nowrap}
+.order-totals{margin-top:10px;background:var(--surface);border:1px solid var(--border);border-radius:11px;padding:12px 14px}
+.order-totals li{list-style:none;display:flex;justify-content:space-between;gap:12px;padding:3px 0}
+.order-totals .grand{font-weight:700;border-top:1px solid var(--border);margin-top:6px;padding-top:8px;font-size:1.05rem}
+.order-address{margin-top:12px;color:#4a3f30;line-height:1.65}
+.order-address strong{color:var(--text)}
+.autofill-note{background:#e3f2e8;border:1px solid #b9dcc6;color:#175c39;border-radius:11px;padding:10px 14px;font-weight:600;font-size:.93rem;margin-top:14px}
+.prof-wish-item{display:flex;gap:12px;align-items:center;background:var(--surface2);border:1px solid var(--border);border-radius:13px;padding:12px 14px;margin-bottom:10px;flex-wrap:wrap}
+.prof-wish-item img{width:58px;height:66px;object-fit:cover;border-radius:9px;border:1px solid var(--border)}
+.prof-wish-item .grow{flex:1;min-width:150px}
+.prof-wish-item h4{font-family:var(--serif);font-size:1.12rem;line-height:1.3}
 </style>
 </head>
 <body>
@@ -520,7 +564,7 @@ body.modal-open .compare-tray{display:none}
       <button type="button" class="track-pill" data-track-open aria-label="Order track korun">Order Track</button>
       <a class="icon-btn social-btn social-fb" id="fbHeaderBtn" href="#" target="_blank" rel="noopener" aria-label="Facebook page" hidden><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 21v-7h2.4l.4-3h-2.8V9.1c0-.9.3-1.5 1.6-1.5h1.3V4.9c-.6-.1-1.4-.2-2.2-.2-2.2 0-3.7 1.3-3.7 3.8V11H8v3h2.5v7h3z"/></svg></a>
       <a class="icon-btn social-btn social-msg" id="msgHeaderBtn" href="#" target="_blank" rel="noopener" aria-label="Messenger" hidden><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3C6.5 3 2 7 2 12c0 2.8 1.4 5.3 3.6 6.9V22l3.3-1.8c.9.3 2 .4 3.1.4 5.5 0 10-4 10-9S17.5 3 12 3zm1.1 12.3-2.6-2.7-5 2.7 5.5-5.8 2.6 2.7 4.9-2.7-5.4 5.8z"/></svg></a>
-      <button class="icon-btn" id="accountBtn" aria-label="Customer account / My Orders">
+      <button class="icon-btn" id="accountBtn" aria-label="My Profile / My Orders">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-3.6 4.5-5.4 8-5.4s6.5 1.8 8 5.4"/></svg>
         <span class="badge" id="accountBadge">✓</span>
       </button>
@@ -727,6 +771,7 @@ body.modal-open .compare-tray{display:none}
     <h2>Checkout</h2>
     <p class="note">Fill in your details to place your order. Payment: <strong>Cash on Delivery</strong>, othoba <strong>bKash / Nagad</strong> advance.</p>
     <div id="checkoutFormWrap">
+    <p class="autofill-note" id="coAutofillNote" hidden></p>
     <form id="checkoutForm" novalidate>
       <div class="field" id="f-name">
         <label for="coName">Your name *</label>
@@ -796,6 +841,7 @@ body.modal-open .compare-tray{display:none}
       <p class="order-id" id="successOrderId">—</p>
       <p class="note"><strong>Order ID ar mobile number ta likhe rakhun.</strong> Pore website er <strong>“Order Track Korun”</strong> button diye Order ID + mobile number bosiye dekhte parben order ta <strong>Pending, Confirmed na Declined</strong>.</p>
       <a class="btn btn-wa" id="successWaBtn" href="https://wa.me/8801349346312" target="_blank" rel="noopener" style="width:100%">Confirm on WhatsApp</a>
+      <button type="button" class="btn btn-ghost" id="successSaveProfileBtn" style="width:100%">Ei details profile-e save korun</button>
       <button type="button" class="btn btn-gold" id="successTrackBtn" style="width:100%">Order Track Korun</button>
       <button type="button" class="btn btn-ghost" data-close style="width:100%">Continue Shopping</button>
     </div>
@@ -810,6 +856,7 @@ body.modal-open .compare-tray{display:none}
     <h2>Quick Order</h2>
     <p class="note">Sudhu naam, mobile ar address — order hoye jabe. Payment: <strong>Cash on Delivery</strong>.</p>
     <div id="quickFormWrap">
+      <p class="autofill-note" id="qoAutofillNote" hidden></p>
       <div class="quick-product" id="quickProduct"></div>
       <form id="quickForm" novalidate>
         <div class="field" id="qf-name"><label for="qoName">Your name *</label>
@@ -833,6 +880,7 @@ body.modal-open .compare-tray{display:none}
       <p>Your Order ID</p><p class="order-id" id="quickSuccessId">—</p>
       <p class="note"><strong>Order ID ar mobile number ta likhe rakhun.</strong> Pore website er <strong>“Order Track Korun”</strong> button diye Order ID + mobile number bosiye dekhte parben order ta <strong>Pending, Confirmed na Declined</strong>.</p>
       <a class="btn btn-wa" id="quickWaBtn" href="https://wa.me/8801349346312" target="_blank" rel="noopener" style="width:100%">Confirm on WhatsApp</a>
+      <button type="button" class="btn btn-ghost" id="quickSaveProfileBtn" style="width:100%">Ei details profile-e save korun</button>
       <button type="button" class="btn btn-gold" id="quickTrackBtn" style="width:100%">Order Track Korun</button>
       <button type="button" class="btn btn-ghost" data-close style="width:100%">Continue Shopping</button>
     </div>
@@ -887,12 +935,12 @@ body.modal-open .compare-tray{display:none}
 </div>
 
 <!-- CUSTOMER ACCOUNT MODAL -->
-<div class="modal" id="accountModal" role="dialog" aria-modal="true" aria-label="Customer account">
-  <div class="modal-card form-card" style="max-width:620px">
+<div class="modal" id="accountModal" role="dialog" aria-modal="true" aria-label="Customer profile">
+  <div class="modal-card form-card" style="max-width:720px">
     <button class="x-btn" data-close aria-label="Close account">✕</button>
     <div id="accountGuestView">
-      <h2>Customer Account</h2>
-      <p class="note">Account thakle <strong>My Orders</strong>-e sob order er status dekhte parben, wishlist save thakbe, checkout-e naam-thikana auto bosbe. Account charao guest hishebe order kora jabe.</p>
+      <h2>My Profile</h2>
+      <p class="note">Account thakle <strong>Profile</strong>-e apnar sob order, total khoroch ar status dekhte parben, naam-mobile-thikana save kore rakhle order er somoy <strong>auto-fill</strong> hobe, wishlist-o save thakbe. Account charao guest hishebe order kora jabe.</p>
       <div class="account-tabs">
         <button class="admin-tab" id="accTabLogin" aria-selected="true" type="button">Login</button>
         <button class="admin-tab" id="accTabSignup" aria-selected="false" type="button">Notun Account</button>
@@ -909,6 +957,10 @@ body.modal-open .compare-tray{display:none}
           <input id="accName" type="text" autocomplete="name" placeholder="e.g. Fatema Rahman"></div>
         <div class="field"><label for="accPhone">Mobile number</label>
           <input id="accPhone" type="tel" autocomplete="tel" inputmode="tel" placeholder="01XXXXXXXXX"></div>
+        <div class="field"><label for="accAddress">Full address (order-e auto-fill hobe)</label>
+          <textarea id="accAddress" autocomplete="street-address" placeholder="House, road, area, district"></textarea></div>
+        <div class="field"><label for="accArea">Delivery area</label>
+          <select id="accArea"><option value="Inside Dhaka">Inside Dhaka</option><option value="Outside Dhaka">Outside Dhaka</option></select></div>
         <div class="field"><label for="accSignupEmail">Email *</label>
           <input id="accSignupEmail" type="email" autocomplete="email" autocapitalize="none" placeholder="apnar@email.com"></div>
         <div class="field"><label for="accSignupPass">Password * (kompokkhe 6 character)</label>
@@ -919,14 +971,109 @@ body.modal-open .compare-tray{display:none}
       <p id="accMsg" role="alert" aria-live="polite" hidden style="font-weight:600;margin-top:12px"></p>
     </div>
     <div id="accountUserView" hidden>
-      <h2>My Orders</h2>
-      <p class="note" id="accUserLine"></p>
-      <div class="admin-actions" style="margin-bottom:14px">
-        <button class="btn btn-ghost btn-sm" id="accRefreshBtn" type="button">Refresh</button>
-        <button class="btn btn-ghost btn-sm" data-track-open type="button">Order ID diye Track</button>
-        <button class="btn btn-danger btn-sm" id="accLogoutBtn" type="button">Logout</button>
+      <div class="profile-head">
+        <div class="profile-avatar" id="profAvatar" aria-hidden="true">?</div>
+        <div class="profile-head-main">
+          <h2 id="profName">My Profile</h2>
+          <p class="note" id="profEmail"></p>
+          <p class="note" id="accUserLine"></p>
+        </div>
       </div>
-      <div id="myOrdersList"><p class="note">Order load hocche…</p></div>
+      <div class="profile-tabs" role="tablist" aria-label="Profile sections">
+        <button class="profile-tab" data-prof-tab="overview" aria-selected="true" type="button">Overview</button>
+        <button class="profile-tab" data-prof-tab="orders" aria-selected="false" type="button">My Orders</button>
+        <button class="profile-tab" data-prof-tab="details" aria-selected="false" type="button">My Details</button>
+        <button class="profile-tab" data-prof-tab="wishlist" aria-selected="false" type="button">Wishlist</button>
+        <button class="profile-tab" data-prof-tab="account" aria-selected="false" type="button">Account</button>
+      </div>
+
+      <!-- OVERVIEW -->
+      <section data-prof-section="overview" aria-label="Profile overview">
+        <div class="stat-grid profile-stats">
+          <div class="stat"><strong id="statTotalOrders">0</strong><span>Total Orders</span></div>
+          <div class="stat"><strong id="statTotalSpent">৳0</strong><span>Total Spent</span></div>
+          <div class="stat"><strong id="statPending">0</strong><span>Pending</span></div>
+          <div class="stat"><strong id="statDelivered">0</strong><span>Delivered</span></div>
+        </div>
+        <div class="profile-card">
+          <h3>Save Kora Details</h3>
+          <p id="profSavedDetails">Details ekhono save kora nai. My Details-e naam, mobile ar thikana save kore rakhle porer order-e auto-fill hobe.</p>
+          <div class="profile-actions">
+            <button class="btn btn-gold btn-sm" data-prof-goto="details" type="button">Details Set / Change Korun</button>
+            <button class="btn btn-ghost btn-sm" data-prof-goto="orders" type="button">My Orders Dekhun</button>
+          </div>
+        </div>
+        <div class="admin-actions">
+          <a class="btn btn-gold btn-sm" href="#shop" data-close>Shop Dekhun</a>
+          <button class="btn btn-ghost btn-sm" data-track-open type="button">Order ID diye Track</button>
+          <button class="btn btn-ghost btn-sm" data-prof-goto="wishlist" type="button">Wishlist (<span id="profWishCount">0</span>)</button>
+        </div>
+      </section>
+
+      <!-- MY ORDERS -->
+      <section data-prof-section="orders" aria-label="My orders" hidden>
+        <div class="order-filters" role="group" aria-label="Order status filter">
+          <button class="order-filter" data-order-filter="all" aria-pressed="true" type="button">Sob Order</button>
+          <button class="order-filter" data-order-filter="Pending" aria-pressed="false" type="button">Pending</button>
+          <button class="order-filter" data-order-filter="Confirmed" aria-pressed="false" type="button">Confirmed</button>
+          <button class="order-filter" data-order-filter="Delivered" aria-pressed="false" type="button">Delivered</button>
+          <button class="order-filter" data-order-filter="Cancelled" aria-pressed="false" type="button">Cancelled</button>
+        </div>
+        <div class="admin-actions" style="margin-bottom:14px">
+          <button class="btn btn-ghost btn-sm" id="accRefreshBtn" type="button">Refresh</button>
+          <button class="btn btn-ghost btn-sm" data-track-open type="button">Order ID diye Track</button>
+        </div>
+        <div id="myOrdersList"><p class="note">Order load hocche…</p></div>
+      </section>
+
+      <!-- MY DETAILS -->
+      <section data-prof-section="details" aria-label="My details" hidden>
+        <p class="note">Ekhane naam, mobile number ar thikana save kore rakhun — porer bar order korar somoy checkout ar quick order-e <strong>automatic boshe jabe</strong>, chaile tokhon change-o korte parben.</p>
+        <p class="autofill-note" id="pfSetupNote" hidden></p>
+        <form id="profileForm" novalidate>
+          <div class="field" id="pf-name"><label for="pfName">Apnar naam *</label>
+            <input id="pfName" type="text" autocomplete="name" placeholder="e.g. Fatema Rahman">
+            <p class="err">Apnar naam likhun.</p></div>
+          <div class="field" id="pf-phone"><label for="pfPhone">Mobile number</label>
+            <input id="pfPhone" type="tel" autocomplete="tel" inputmode="tel" placeholder="01XXXXXXXXX">
+            <p class="err">Sothik Bangladeshi mobile number din (11 digit, 01 diye shuru).</p></div>
+          <div class="field" id="pf-address"><label for="pfAddress">Full address</label>
+            <textarea id="pfAddress" autocomplete="street-address" placeholder="House, road, area, district"></textarea>
+            <p class="err">Thikana ta ektu details-e likhun (house, road, area).</p></div>
+          <div class="field"><label for="pfArea">Delivery area</label>
+            <select id="pfArea"><option value="Inside Dhaka">Inside Dhaka</option><option value="Outside Dhaka">Outside Dhaka</option></select></div>
+          <button type="submit" class="btn btn-gold" id="pfSaveBtn">Details Save Korun</button>
+          <p id="pfMsg" role="status" aria-live="polite" hidden style="font-weight:600;margin-top:12px"></p>
+        </form>
+      </section>
+
+      <!-- WISHLIST -->
+      <section data-prof-section="wishlist" aria-label="My wishlist" hidden>
+        <p class="note">Pochonder product gula ekhane save thake. Cart-e niye order korte parben, ba soriye felte parben.</p>
+        <div id="profWishlist"><p class="note">Wishlist load hocche…</p></div>
+      </section>
+
+      <!-- ACCOUNT -->
+      <section data-prof-section="account" aria-label="Account settings" hidden>
+        <div class="profile-card">
+          <h3>Account</h3>
+          <p id="profAccountLine"></p>
+          <div class="profile-actions" id="profOwnerActions" hidden>
+            <button class="btn btn-gold btn-sm" id="profAdminBtn" type="button">Admin Panel Khulun</button>
+          </div>
+        </div>
+        <form id="changePassForm" novalidate>
+          <div class="field" id="cp-new"><label for="cpNewPass">Notun password (kompokkhe 6 character)</label>
+            <input id="cpNewPass" type="password" autocomplete="new-password" placeholder="Notun password">
+            <p class="err">Kompokkhe 6 character er password din.</p></div>
+          <div class="field" id="cp-confirm"><label for="cpConfirmPass">Notun password abar likhun</label>
+            <input id="cpConfirmPass" type="password" autocomplete="new-password" placeholder="Abar likhun">
+            <p class="err">Duita password mile nai — abar check korun.</p></div>
+          <button type="submit" class="btn btn-gold" id="cpSaveBtn">Password Change Korun</button>
+          <p id="cpMsg" role="status" aria-live="polite" hidden style="font-weight:600;margin-top:12px"></p>
+        </form>
+        <button class="btn btn-danger" id="accLogoutBtn" type="button">Logout</button>
+      </section>
     </div>
   </div>
 </div>
@@ -1208,6 +1355,12 @@ body.modal-open .compare-tray{display:none}
    Women / Men / All Products menu khulbe (#women / #men link
    share o kora jabe).
 
+   Update v7 SQL run korle customer Profile live hobe (profiles table):
+   Overview stats, My Orders details/filter/reorder, My Details save
+   (order-e naam-thikana auto-fill), wishlist, password change.
+   SQL run na hole details ei device-e (localStorage) save thakbe,
+   auto-fill cholbe — profile-e Banglish note dekhabe.
+
    Admin login: Supabase dashboard → Authentication → Users → Add user
    diye owner email+password banan. Website-e sign-up nai, tai visitor
    admin nite parbe na.
@@ -1304,6 +1457,11 @@ var DEFAULT_PRODUCTS = [
     : location.hash === "#men" ? "men" : "all";   /* all | women | men */
   var compareIds = [];
   var currentUser = null;      // logged-in customer (admin holeo ekhane thake)
+  var myProfile = null;        // {name, phone, address, area} — profiles table / local fallback
+  var profileTableMissing = false; // v7 SQL (profiles table) ekhono run hoyni
+  var myOrders = [], myOrdersState = "idle"; // idle | loading | ok | error
+  var orderFilter = "all", profileTab = "overview";
+  var lastOrderDetails = null; // sesh order er naam/mobile/thikana — profile-e save offer er jonno
   function lsGet(k, d){ try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch(e){ return d; } }
   function lsSet(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} }
   cart = lsGet("zn_cart", {}) || {};
@@ -1857,7 +2015,7 @@ var DEFAULT_PRODUCTS = [
       if (adding) sb.from("wishlists").upsert({ user_id: currentUser.id, product_id: id }).then(function(){}, function(){});
       else sb.from("wishlists").delete().eq("user_id", currentUser.id).eq("product_id", id).then(function(){}, function(){});
     }
-    render();
+    render(); renderProfileWishlist();
   }
   /* login hole account er wishlist + ei device er wishlist merge */
   function syncWishlistFromAccount(){
@@ -1868,7 +2026,7 @@ var DEFAULT_PRODUCTS = [
       (res.data || []).forEach(function(r){ remote[String(r.product_id)] = true; });
       var toUpload = Object.keys(wishlist).filter(function(id){ return isUuid(id) && !remote[id]; });
       Object.keys(remote).forEach(function(id){ wishlist[id] = true; });
-      saveWishlistLocal(); render();
+      saveWishlistLocal(); render(); renderProfileWishlist();
       if (toUpload.length)
         sb.from("wishlists").upsert(toUpload.map(function(id){
           return { user_id: currentUser.id, product_id: id };
@@ -2433,13 +2591,30 @@ var DEFAULT_PRODUCTS = [
   document.addEventListener("click", function(e){
     if (e.target.closest("#checkoutModal [data-coupon-remove]")) removeCoupon();
   });
+  /* profile / save kora details theke form auto-fill (editable thake) */
+  function prefillOrderForm(ids, noteId){
+    var prof = bestProfile();
+    var filled = false;
+    if (prof.name && !$(ids.name).value){ $(ids.name).value = prof.name; filled = true; }
+    if (prof.phone && !$(ids.phone).value){ $(ids.phone).value = prof.phone; filled = true; }
+    if (prof.address && !$(ids.address).value){ $(ids.address).value = prof.address; filled = true; }
+    if (prof.area && $(ids.area).value !== prof.area){ $(ids.area).value = prof.area; filled = true; }
+    var note = $(noteId);
+    if (note){
+      note.hidden = !filled;
+      note.textContent = filled
+        ? (currentUser
+            ? "✓ Profile theke auto-fill hoyeche — dorkar hole change kore nin."
+            : "✓ Save kora details theke auto-fill hoyeche — dorkar hole change kore nin.")
+        : "";
+    }
+    return filled;
+  }
   function prefillCheckout(){
-    var prof = lsGet("zn_profile", null);
-    var meta = currentUser && currentUser.user_metadata ? currentUser.user_metadata : {};
-    if (!$("coName").value) $("coName").value = (prof && prof.name) || meta.name || "";
-    if (!$("coPhone").value) $("coPhone").value = (prof && prof.phone) || meta.phone || "";
-    if (!$("coAddress").value && prof && prof.address) $("coAddress").value = prof.address;
-    if (prof && prof.area) $("coArea").value = prof.area;
+    prefillOrderForm({ name:"coName", phone:"coPhone", address:"coAddress", area:"coArea" }, "coAutofillNote");
+  }
+  function prefillQuick(){
+    prefillOrderForm({ name:"qoName", phone:"qoPhone", address:"qoAddress", area:"qoArea" }, "qoAutofillNote");
   }
   function openCheckout(){
     if (!Object.keys(cart).length){ toast("Your cart is empty"); return; }
@@ -2482,7 +2657,8 @@ var DEFAULT_PRODUCTS = [
     lines.push("", "Name: " + o.name, "Phone: " + o.phone, "Address: " + o.address);
     if (o.note) lines.push("Note: " + o.note);
     var waUrl = "https://wa.me/" + SHOP.whatsapp + "?text=" + encodeURIComponent(lines.join("\n"));
-    lsSet("zn_profile", { name: o.name, phone: o.phone, address: o.address, area: o.area });
+    lastOrderDetails = { name: o.name, phone: o.phone, address: o.address, area: o.area };
+    lsSet("zn_profile", lastOrderDetails);
     if (!sb){ o.done(false, null, shortId, waUrl); return; }
     var row = {
       id: orderId, customer_name: o.name, phone: o.phone,
@@ -2555,6 +2731,7 @@ var DEFAULT_PRODUCTS = [
       + '<span class="qty"><button type="button" id="qoDec" aria-label="Decrease quantity">−</button>'
       + '<span id="qoQty">'+quickQty+'</span>'
       + '<button type="button" id="qoInc" aria-label="Increase quantity">+</button></span>';
+    prefillQuick();
     renderQuickSummary();
     show($("quickModal"));
     $("qoInc").addEventListener("click", function(){ quickQty++; $("qoQty").textContent = quickQty; renderQuickSummary(); });
@@ -2587,6 +2764,7 @@ var DEFAULT_PRODUCTS = [
         $("quickFormWrap").hidden = true;
         $("quickSuccess").hidden = false;
         $("quickSuccessId").textContent = shortId;
+        syncSaveProfileBtn("quickSaveProfileBtn");
         lastTrackOrder = { id: shortId, phone: phone };
         $("quickWaBtn").href = waUrl;
         $("quickSuccessMsg").textContent = saved
@@ -2642,6 +2820,7 @@ var DEFAULT_PRODUCTS = [
         $("checkoutFormWrap").hidden = true;
         $("checkoutSuccess").hidden = false;
         $("successOrderId").textContent = shortId;
+        syncSaveProfileBtn("successSaveProfileBtn");
         lastTrackOrder = { id: shortId, phone: phone };
         $("successWaBtn").href = waUrl;
         $("successMsg").textContent = saved
@@ -2824,32 +3003,80 @@ var DEFAULT_PRODUCTS = [
     if (e.target.closest("[data-size-guide]")){ closeAll(); show($("sizeModal")); }
   });
 
-  /* ================= CUSTOMER ACCOUNT ================= */
+  /* ================= CUSTOMER PROFILE (v7) =================
+     Overview stats + My Orders (details/filter/reorder) + My Details
+     (profiles table-e save, order-e auto-fill) + Wishlist + Account.
+     profiles table na thakle (v7 SQL baki) details localStorage-e
+     save thake, auto-fill cholbe — Banglish note dekhabe. */
   function accMsg(msg, ok){
     var el = $("accMsg"); el.textContent = msg; el.hidden = !msg;
     el.style.color = ok ? "var(--green)" : "var(--red)";
+  }
+  function normalizePhone(v){
+    return String(v || "").replace(/[\s-]/g, "").replace(/^\+?880/, "0");
+  }
+  /* profile > ei device-e save kora > signup metadata */
+  function bestProfile(){
+    var meta = currentUser && currentUser.user_metadata ? currentUser.user_metadata : {};
+    if (myProfile) return {
+      name: myProfile.name || meta.name || "",
+      phone: myProfile.phone || meta.phone || "",
+      address: myProfile.address || "",
+      area: myProfile.area || ""
+    };
+    var local = lsGet("zn_profile", null) || {};
+    return {
+      name: local.name || meta.name || "",
+      phone: local.phone || meta.phone || "",
+      address: local.address || meta.address || "",
+      area: local.area || meta.delivery_area || meta.area || ""
+    };
+  }
+  function profileDisplayName(){
+    var name = bestProfile().name;
+    if (name) return name;
+    if (currentUser && currentUser.email) return String(currentUser.email).split("@")[0];
+    return "My Profile";
   }
   function updateAccountUI(){
     $("accountBadge").classList.toggle("show", !!currentUser);
     $("accountGuestView").hidden = !!currentUser;
     $("accountUserView").hidden = !currentUser;
-    if (currentUser){
-      var meta = currentUser.user_metadata || {};
-      $("accUserLine").innerHTML = "Login kora achen: <strong>" + esc(meta.name || currentUser.email) + "</strong> (" + esc(currentUser.email) + ")"
-        + (isAdminUser(currentUser) ? " — apni shop owner, admin panel footer theke khulun." : "");
-    }
+    if (!currentUser) return;
+    var name = profileDisplayName();
+    $("profName").textContent = name;
+    $("profAvatar").textContent = name.trim().charAt(0).toUpperCase() || "?";
+    $("profEmail").textContent = currentUser.email || "";
+    $("accUserLine").textContent = isAdminUser(currentUser)
+      ? "Apni shop owner — admin panel footer theke, ba Account tab theke khulte parben."
+      : "Login kora achen — order, details ar wishlist ekhanei paben.";
+    $("profAccountLine").innerHTML = "Login email: <strong>" + esc(currentUser.email || "") + "</strong>"
+      + (isAdminUser(currentUser) ? "<br>Apni shop owner — admin panel footer thekeo khula jabe." : "");
+    $("profOwnerActions").hidden = !isAdminUser(currentUser);
+    renderSavedDetails();
+    renderOverviewStats();
   }
   function setCurrentUser(u){
     var was = currentUser && currentUser.id;
     currentUser = u || null;
     adminUser = isAdminUser(currentUser) ? currentUser : null;
+    if ((currentUser && currentUser.id) !== was){
+      myProfile = null; myOrders = []; myOrdersState = "idle";
+      orderFilter = "all"; profileTab = "overview";
+      syncOrderFilterUI(); showProfileTab("overview");
+      if (currentUser){ syncWishlistFromAccount(); loadProfile(); }
+    }
     updateAccountUI();
-    if (currentUser && currentUser.id !== was) syncWishlistFromAccount();
   }
   function openAccount(){
     updateAccountUI(); accMsg("", true);
     closeAll(); show($("accountModal"));
-    if (currentUser) loadMyOrders();
+    if (currentUser){
+      showProfileTab(profileTab || "overview");
+      fillProfileForm(false);
+      renderProfileWishlist();
+      loadMyOrders();
+    }
   }
   $("accountBtn").addEventListener("click", openAccount);
   function accTab(login){
@@ -2865,10 +3092,20 @@ var DEFAULT_PRODUCTS = [
     e.preventDefault();
     if (!sb){ accMsg("Internet / setup problem — pore abar try korun.", false); return; }
     var email = $("accSignupEmail").value.trim(), pass = $("accSignupPass").value;
+    var details = {
+      name: $("accName").value.trim(),
+      phone: normalizePhone($("accPhone").value),
+      address: $("accAddress").value.trim(),
+      area: $("accArea").value
+    };
     if (!email || pass.length < 6){ accMsg("Sothik email ar kompokkhe 6 character er password din.", false); return; }
+    if (details.phone && !/^01[3-9]\d{8}$/.test(details.phone)){
+      accMsg("Mobile number ta sothik na (11 digit, 01 diye shuru) — check kore abar din.", false); return;
+    }
     var btn = $("accSignupBtn"); btn.disabled = true; btn.textContent = "Account khola hocche…";
     sb.auth.signUp({ email: email, password: pass, options: { data: {
-      name: $("accName").value.trim(), phone: $("accPhone").value.trim() } } })
+      name: details.name, phone: details.phone,
+      address: details.address, delivery_area: details.area } } })
     .then(function(res){
       btn.disabled = false; btn.textContent = "Account Khulun";
       if (res.error){
@@ -2877,13 +3114,18 @@ var DEFAULT_PRODUCTS = [
           : friendlyError(res.error, "Account khola jayni — abar try korun."), false);
         return;
       }
+      /* details profile-e save er jonno rekhe dao — login holei save hobe */
+      if (details.name || details.phone || details.address){
+        lsSet("zn_profile", details);
+        try { localStorage.setItem("zn_pending_profile", "1"); } catch(err){}
+      }
       if (res.data && res.data.session){
         setCurrentUser(res.data.user);
         toast("Account khola hoyeche — welcome!");
         loadMyOrders();
       } else {
         accTab(true);
-        accMsg("Account khola hoyeche! Email-e confirmation link pathano hoyeche — inbox theke link-e click kore confirm kore tarpor login korun.", true);
+        accMsg("Account khola hoyeche! Email-e confirmation link pathano hoyeche — inbox theke link-e click kore confirm kore tarpor login korun. Apnar details save kore rakha hoyeche, login korlei profile-e boshe jabe.", true);
       }
     }).catch(function(){ btn.disabled = false; btn.textContent = "Account Khulun";
       accMsg("Account khola jayni — internet check kore abar try korun.", false); });
@@ -2917,43 +3159,477 @@ var DEFAULT_PRODUCTS = [
     toast("Logout hoyeche");
   });
   $("accRefreshBtn").addEventListener("click", loadMyOrders);
+  $("profAdminBtn").addEventListener("click", function(){
+    closeAll(); $("adminOpenBtn").click();
+  });
+
+  /* ---------- profile tabs ---------- */
+  function showProfileTab(name){
+    profileTab = name;
+    Array.prototype.forEach.call(document.querySelectorAll("[data-prof-tab]"), function(b){
+      b.setAttribute("aria-selected", String(b.getAttribute("data-prof-tab") === name));
+    });
+    Array.prototype.forEach.call(document.querySelectorAll("[data-prof-section]"), function(s){
+      s.hidden = s.getAttribute("data-prof-section") !== name;
+    });
+    if (name === "overview"){ renderOverviewStats(); renderSavedDetails(); }
+    if (name === "orders" && myOrdersState === "idle" && currentUser) loadMyOrders();
+    if (name === "wishlist") renderProfileWishlist();
+    if (name === "details") fillProfileForm(false);
+  }
+  $("accountUserView").addEventListener("click", function(e){
+    var tab = e.target.closest("[data-prof-tab]");
+    if (tab){ showProfileTab(tab.getAttribute("data-prof-tab")); return; }
+    var go = e.target.closest("[data-prof-goto]");
+    if (go) showProfileTab(go.getAttribute("data-prof-goto"));
+  });
+
+  /* ---------- My Details: load / save (profiles table) ---------- */
+  function pfMsg(msg, ok){
+    var el = $("pfMsg"); el.textContent = msg; el.hidden = !msg;
+    el.style.color = ok ? "var(--green)" : "var(--red)";
+  }
+  function syncProfileSetupNote(){
+    var note = $("pfSetupNote");
+    note.hidden = !profileTableMissing;
+    if (profileTableMissing)
+      note.textContent = "Profile save setup (v7 SQL) ekhono baki — details ekhon ei device-e save thakbe ar order-e auto-fill hobe. Shop owner setup ta run korlei details account-e save hobe, sob device theke paben.";
+  }
+  function fillProfileForm(force){
+    var p = bestProfile();
+    if (force || !$("pfName").value) $("pfName").value = p.name || "";
+    if (force || !$("pfPhone").value) $("pfPhone").value = p.phone || "";
+    if (force || !$("pfAddress").value) $("pfAddress").value = p.address || "";
+    if (p.area) $("pfArea").value = p.area;
+    syncProfileSetupNote();
+  }
+  function renderSavedDetails(){
+    var el = $("profSavedDetails"); if (!el) return;
+    var p = bestProfile();
+    if (!p.name && !p.phone && !p.address){
+      el.textContent = "Details ekhono save kora nai. My Details-e naam, mobile ar thikana save kore rakhle porer order-e auto-fill hobe.";
+      return;
+    }
+    el.innerHTML = "<strong>" + esc(p.name || "—") + "</strong>"
+      + (p.phone ? "<br>Mobile: " + esc(p.phone) : "")
+      + (p.address ? "<br>Thikana: " + esc(p.address) : "")
+      + (p.area ? "<br>Delivery area: " + esc(p.area) : "")
+      + "<br><span class=\"admin-meta\">Order er somoy egulo auto-fill hobe.</span>";
+  }
+  function loadProfile(){
+    if (!sb || !currentUser){ fillProfileForm(false); renderSavedDetails(); return; }
+    var uid = currentUser.id;
+    sb.from("profiles").select("*").eq("user_id", uid).maybeSingle().then(function(res){
+      if (!currentUser || currentUser.id !== uid) return;
+      if (res.error){
+        if (isMissingTable(res.error) || isMissingColumn(res.error)) profileTableMissing = true;
+        fillProfileForm(false); renderSavedDetails(); syncProfileSetupNote();
+        return;
+      }
+      profileTableMissing = false;
+      if (res.data){
+        myProfile = {
+          name: res.data.name || "", phone: res.data.phone || "",
+          address: res.data.address || "", area: res.data.delivery_area || ""
+        };
+        lsSet("zn_profile", myProfile);
+        try { localStorage.removeItem("zn_pending_profile"); } catch(err){}
+      } else {
+        /* signup er somoy deya details thakle profile-e tule dao */
+        var pending = false;
+        try { pending = localStorage.getItem("zn_pending_profile") === "1"; } catch(err){}
+        var local = lsGet("zn_profile", null);
+        if (pending && local && (local.name || local.phone || local.address))
+          saveProfileDetails(local, function(){});
+      }
+      updateAccountUI(); fillProfileForm(true); syncProfileSetupNote();
+    }).catch(function(){ fillProfileForm(false); renderSavedDetails(); });
+  }
+  function saveProfileDetails(details, cb){
+    details = {
+      name: String(details.name || "").trim(),
+      phone: normalizePhone(details.phone),
+      address: String(details.address || "").trim(),
+      area: details.area || "Inside Dhaka"
+    };
+    myProfile = details;
+    lsSet("zn_profile", details);
+    updateAccountUI(); renderSavedDetails();
+    if (!sb || !currentUser){ if (cb) cb({ account: false, missing: false }); return; }
+    sb.from("profiles").upsert({
+      user_id: currentUser.id,
+      name: details.name || null,
+      phone: details.phone || null,
+      address: details.address || null,
+      delivery_area: details.area || null,
+      updated_at: new Date().toISOString()
+    }).then(function(res){
+      if (res.error){
+        if (isMissingTable(res.error) || isMissingColumn(res.error)) profileTableMissing = true;
+        syncProfileSetupNote();
+        if (cb) cb({ account: false, missing: profileTableMissing, error: res.error });
+        return;
+      }
+      profileTableMissing = false; syncProfileSetupNote();
+      try { localStorage.removeItem("zn_pending_profile"); } catch(err){}
+      sb.auth.updateUser({ data: {
+        name: details.name, phone: details.phone,
+        address: details.address, delivery_area: details.area
+      } }).then(function(){}, function(){});
+      if (cb) cb({ account: true, missing: false });
+    }).catch(function(err){
+      if (cb) cb({ account: false, missing: profileTableMissing, error: err });
+    });
+  }
+  $("profileForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    var details = {
+      name: $("pfName").value.trim(),
+      phone: normalizePhone($("pfPhone").value),
+      address: $("pfAddress").value.trim(),
+      area: $("pfArea").value
+    };
+    var ok = true;
+    ok = setInvalid("pf-name", details.name.length < 2) && ok;
+    ok = setInvalid("pf-phone", !!details.phone && !/^01[3-9]\d{8}$/.test(details.phone)) && ok;
+    ok = setInvalid("pf-address", !!details.address && details.address.length < 8) && ok;
+    if (!ok){ pfMsg("Mark kora field gula thik kore abar save korun.", false); return; }
+    $("pfPhone").value = details.phone;
+    var btn = $("pfSaveBtn"); btn.disabled = true; btn.textContent = "Save hocche…";
+    saveProfileDetails(details, function(res){
+      btn.disabled = false; btn.textContent = "Details Save Korun";
+      pfMsg(res.account
+        ? "✓ Details profile-e save hoyeche — porer order-e naam, mobile ar thikana auto-fill hobe."
+        : res.missing
+          ? "✓ Details ei device-e save hoyeche, order-e auto-fill hobe. Sob device-e pete profile setup (v7 SQL) baki ache — shop owner run korlei account-eo save hobe."
+          : "✓ Details save hoyeche — porer order-e auto-fill hobe.", true);
+      toast("Details save hoyeche");
+    });
+  });
+
+  /* order success screen theke details profile-e save / account khola */
+  function syncSaveProfileBtn(id){
+    var btn = $(id); if (!btn) return;
+    btn.disabled = false;
+    btn.textContent = currentUser
+      ? "Ei details profile-e save korun"
+      : "Account khule details save korun";
+  }
+  function saveProfileBtnClick(btn){
+    if (!lastOrderDetails) return;
+    if (currentUser){
+      btn.disabled = true; btn.textContent = "Save hocche…";
+      saveProfileDetails(lastOrderDetails, function(res){
+        btn.textContent = res.account
+          ? "✓ Profile-e save hoyeche"
+          : "✓ Ei device-e save hoyeche";
+        toast("Details save hoyeche — porer order-e auto-fill hobe");
+      });
+    } else {
+      openAccount(); accTab(false);
+      $("accName").value = lastOrderDetails.name || "";
+      $("accPhone").value = lastOrderDetails.phone || "";
+      $("accAddress").value = lastOrderDetails.address || "";
+      if (lastOrderDetails.area) $("accArea").value = lastOrderDetails.area;
+      accMsg("Account khulle apnar naam, mobile ar thikana profile-e save thakbe — porer order-e auto-fill hobe, sob order-o dekhte parben.", true);
+    }
+  }
+  $("successSaveProfileBtn").addEventListener("click", function(){ saveProfileBtnClick(this); });
+  $("quickSaveProfileBtn").addEventListener("click", function(){ saveProfileBtnClick(this); });
+
+  /* ---------- Overview stats ---------- */
+  function orderStatus(o){
+    var s = String((o && o.status) || "Pending").trim();
+    return ["Pending", "Confirmed", "Delivered", "Cancelled"].indexOf(s) > -1 ? s : "Pending";
+  }
+  function renderOverviewStats(){
+    var spent = 0, pending = 0, delivered = 0;
+    myOrders.forEach(function(o){
+      var st = orderStatus(o);
+      if (st === "Pending") pending++;
+      if (st === "Delivered") delivered++;
+      if (st !== "Cancelled" && o.total != null) spent += (+o.total || 0);
+    });
+    $("statTotalOrders").textContent = myOrders.length;
+    $("statTotalSpent").textContent = money(spent);
+    $("statPending").textContent = pending;
+    $("statDelivered").textContent = delivered;
+    $("profWishCount").textContent = Object.keys(wishlist).length;
+  }
+
+  /* ---------- My Orders ---------- */
+  function syncOrderFilterUI(){
+    Array.prototype.forEach.call(document.querySelectorAll("[data-order-filter]"), function(b){
+      b.setAttribute("aria-pressed", String(b.getAttribute("data-order-filter") === orderFilter));
+    });
+  }
+  Array.prototype.forEach.call(document.querySelectorAll("[data-order-filter]"), function(b){
+    b.addEventListener("click", function(){
+      orderFilter = b.getAttribute("data-order-filter");
+      syncOrderFilterUI(); renderMyOrders();
+    });
+  });
   function loadMyOrders(){
     var box = $("myOrdersList");
     if (!sb || !currentUser){ box.innerHTML = '<p class="note">Age login korun.</p>'; return; }
-    box.innerHTML = '<p class="note">Order load hocche…</p>';
-    sb.from("orders").select("*").eq("user_id", currentUser.id)
+    myOrdersState = "loading";
+    if (!myOrders.length) box.innerHTML = '<p class="note">Order load hocche…</p>';
+    var uid = currentUser.id;
+    sb.from("orders").select("*").eq("user_id", uid)
       .order("created_at", { ascending: false }).then(function(res){
+        if (!currentUser || currentUser.id !== uid) return;
         if (res.error){
+          myOrdersState = "error"; myOrders = [];
           box.innerHTML = '<p class="note">' + (isMissingColumn(res.error) || isMissingTable(res.error)
             ? "My Orders setup ekhono baki (database update v4) — ekhon Order ID diye track korun, othoba WhatsApp korun."
             : esc(friendlyError(res.error, "Order load hoyni — Refresh chap din."))) + '</p>';
+          renderOverviewStats();
           return;
         }
-        var rows = res.data || [];
-        if (!rows.length){
-          box.innerHTML = '<p class="note">Ekhono kono order nai. Login kora obosthay order korle ekhane status shoho dekhabe.</p>'
-            + '<a class="btn btn-gold" href="#shop" data-close style="width:100%">Shop Dekhun</a>';
-          return;
-        }
-        /* sesh order theke checkout prefill profile update */
-        var last = rows[0];
-        if (last.customer_name) lsSet("zn_profile", { name: last.customer_name, phone: last.phone,
-          address: last.address, area: last.delivery_area });
-        var badgeCls = { Pending:"pending", Confirmed:"confirmed", Delivered:"delivered", Cancelled:"cancelled" };
-        box.innerHTML = rows.map(function(o){
-          var items = Array.isArray(o.items) ? o.items : [];
-          var when = o.created_at ? new Date(o.created_at).toLocaleString("en-GB",
-            { day:"numeric", month:"short", year:"numeric", hour:"numeric", minute:"2-digit" }) : "";
-          return '<div class="my-order"><h4>#' + esc(String(o.id).slice(0,8).toUpperCase())
-            + ' <span class="track-badge ' + (badgeCls[o.status] || "pending") + '">' + esc(o.status || "Pending") + '</span></h4>'
-            + '<div class="admin-meta">' + esc(when) + ' · ' + esc(payMethodLabel(o.payment_method || "cod")) + '</div>'
-            + '<ul style="margin:8px 0 8px 18px;color:#4a3f30">' + items.map(function(it){
-                return '<li>' + esc(it.name) + (it.variant ? ' (' + esc(it.variant) + ')' : '') + ' × ' + esc(it.qty) + '</li>';
-              }).join("") + '</ul>'
-            + '<strong>' + (o.total == null ? "Total WhatsApp-e confirm hobe" : "Total: " + money(o.total)) + '</strong></div>';
-        }).join("");
-      }).catch(function(){ box.innerHTML = '<p class="note">Order load hoyni — internet check kore Refresh chap din.</p>'; });
+        myOrders = res.data || [];
+        myOrdersState = "ok";
+        /* save kora details na thakle sesh order theke auto-fill er jonno rekhe dao */
+        if (myOrders.length && !bestProfile().address && myOrders[0].customer_name)
+          lsSet("zn_profile", { name: myOrders[0].customer_name, phone: myOrders[0].phone,
+            address: myOrders[0].address, area: myOrders[0].delivery_area });
+        renderMyOrders(); renderOverviewStats(); renderSavedDetails();
+      }).catch(function(){
+        myOrdersState = "error";
+        box.innerHTML = '<p class="note">Order load hoyni — internet check kore Refresh chap din.</p>';
+      });
   }
+  function orderTimelineHtml(status){
+    if (status === "Cancelled")
+      return '<p class="note" style="margin:12px 0 0">Order ta <strong>cancelled / declined</strong> hoyeche. Kono proshno thakle WhatsApp-e jogajog korun.</p>';
+    var steps = ["Pending", "Confirmed", "Delivered"];
+    var at = steps.indexOf(status);
+    return '<div class="track-timeline" aria-label="Order status: ' + esc(status) + '">'
+      + steps.map(function(s, i){
+          return '<div class="track-step' + (i <= at ? " done" : "") + (i === at ? " now" : "") + '">'
+            + '<div class="dot">' + (i < at ? "✓" : (i + 1)) + '</div>' + esc(s) + '</div>';
+        }).join("") + '</div>';
+  }
+  function orderCardHtml(o, idx){
+    var status = orderStatus(o);
+    var badgeCls = { Pending:"pending", Confirmed:"confirmed", Delivered:"delivered", Cancelled:"cancelled" };
+    var items = Array.isArray(o.items) ? o.items : [];
+    var shortId = String(o.id).slice(0, 8).toUpperCase();
+    var when = o.created_at ? new Date(o.created_at).toLocaleString("en-GB",
+      { day:"numeric", month:"short", year:"numeric", hour:"numeric", minute:"2-digit" }) : "";
+    var itemCount = items.reduce(function(n, it){ return n + (+it.qty || 0); }, 0);
+    var subtotal = 0, hasUnpriced = false;
+    items.forEach(function(it){
+      if (it.price == null) hasUnpriced = true;
+      else subtotal += (+it.price || 0) * (+it.qty || 0);
+    });
+    var discount = +o.discount || 0;
+    var delivery = null;
+    if (o.total != null && !hasUnpriced) delivery = (+o.total) - (subtotal - discount);
+    var thumbs = items.slice(0, 4).map(function(it){
+      var p = byId(it.id);
+      return '<img src="' + esc(p ? prodImages(p)[0] : DEFAULT_PRODUCTS[0].image) + '" alt="' + esc(it.name || "") + '" loading="lazy" decoding="async">';
+    }).join("");
+    var itemsHtml = items.map(function(it){
+      var p = byId(it.id);
+      return '<div class="order-item"><img src="' + esc(p ? prodImages(p)[0] : DEFAULT_PRODUCTS[0].image)
+        + '" alt="' + esc(it.name || "") + '" loading="lazy" decoding="async">'
+        + '<div class="grow"><strong>' + esc(it.name || "Product") + '</strong>'
+        + '<span class="admin-meta">' + (it.variant ? esc(it.variant) + " · " : "")
+        + "Qty " + esc(it.qty) + (it.price == null ? "" : " × " + money(it.price)) + '</span></div>'
+        + '<span class="line-total">' + (it.price == null ? "Inbox for price" : money((+it.price || 0) * (+it.qty || 0))) + '</span></div>';
+    }).join("");
+    var totalsHtml = '<ul class="order-totals">'
+      + '<li><span>Subtotal</span><span>' + (hasUnpriced ? "Inbox for price" : money(subtotal)) + '</span></li>'
+      + (discount ? '<li style="color:var(--green);font-weight:600"><span>Coupon discount'
+          + (o.coupon_code ? " (" + esc(o.coupon_code) + ")" : "") + '</span><span>−' + money(discount) + '</span></li>' : "")
+      + '<li><span>Delivery' + (o.delivery_area ? " (" + esc(o.delivery_area) + ")" : "") + '</span><span>'
+      + (delivery == null ? "WhatsApp-e confirm hobe" : delivery === 0 ? "FREE" : delivery > 0 ? money(delivery) : "—") + '</span></li>'
+      + '<li class="grand"><span>Total</span><span>'
+      + (o.total == null ? "WhatsApp-e confirm hobe" : money(o.total)) + '</span></li></ul>';
+    var payLine = payMethodLabel(o.payment_method || "cod")
+      + (o.transaction_id ? " · TrxID: " + esc(o.transaction_id) : "")
+      + (o.payment_number ? " · Sender: " + esc(o.payment_number) : "");
+    return '<div class="my-order">'
+      + '<div class="order-top"><h4>#' + esc(shortId)
+      + ' <span class="track-badge ' + badgeCls[status] + '">' + esc(status) + '</span></h4>'
+      + '<span class="order-total">' + (o.total == null ? "Total WhatsApp-e" : money(o.total)) + '</span></div>'
+      + '<div class="admin-meta">' + esc(when) + " · " + itemCount + "ti product · " + esc(payMethodLabel(o.payment_method || "cod")) + '</div>'
+      + (thumbs ? '<div class="order-thumbs">' + thumbs + '</div>' : "")
+      + '<div class="profile-actions">'
+      +   '<button class="btn btn-ghost btn-sm" data-order-toggle type="button" aria-expanded="false">Details Dekhun</button>'
+      +   '<button class="btn btn-gold btn-sm" data-reorder="' + idx + '" type="button">Abar Order Korun</button>'
+      + '</div>'
+      + '<div class="order-detail" hidden>'
+      +   orderTimelineHtml(status)
+      +   itemsHtml + totalsHtml
+      +   '<p class="order-address"><strong>Payment:</strong> ' + payLine + '<br>'
+      +   '<strong>Delivery:</strong> ' + esc(o.customer_name || "") + (o.phone ? " · " + esc(o.phone) : "")
+      +   (o.address ? "<br>" + esc(o.address) : "")
+      +   (o.delivery_area ? "<br>" + esc(o.delivery_area) : "") + '</p>'
+      +   '<div class="profile-actions">'
+      +     '<button class="btn btn-ghost btn-sm" data-copy-order="' + esc(shortId) + '" type="button">Order ID Copy Korun</button>'
+      +     '<a class="btn btn-wa btn-sm" href="' + esc(trackWaLink(shortId)) + '" target="_blank" rel="noopener">WhatsApp-e Help</a>'
+      +   '</div>'
+      + '</div></div>';
+  }
+  function renderMyOrders(){
+    var box = $("myOrdersList"); if (!box) return;
+    if (myOrdersState === "loading" && !myOrders.length){
+      box.innerHTML = '<p class="note">Order load hocche…</p>'; return;
+    }
+    if (!myOrders.length){
+      if (myOrdersState === "error") return; /* error message loadMyOrders diye geche */
+      box.innerHTML = '<p class="note">Ekhono kono order nai. Login kora obosthay order korle ekhane status, total ar details shoho dekhabe.</p>'
+        + '<a class="btn btn-gold" href="#shop" data-close style="width:100%">Shop Dekhun</a>';
+      return;
+    }
+    var rows = myOrders.map(function(o, i){ return { o: o, i: i }; })
+      .filter(function(r){ return orderFilter === "all" || orderStatus(r.o) === orderFilter; });
+    if (!rows.length){
+      box.innerHTML = '<p class="note">Ei status-e kono order nai.</p>';
+      return;
+    }
+    box.innerHTML = rows.map(function(r){ return orderCardHtml(r.o, r.i); }).join("");
+  }
+  function copyOrderId(text, btn){
+    function done(){
+      toast("Order ID copy hoyeche: " + text);
+      if (btn){
+        var old = btn.textContent;
+        btn.textContent = "✓ Copy Hoyeche";
+        setTimeout(function(){ btn.textContent = old; }, 1600);
+      }
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText)
+      navigator.clipboard.writeText(text).then(done, function(){ fallback(); });
+    else fallback();
+    function fallback(){
+      var ta = document.createElement("textarea");
+      ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); } catch(err){}
+      document.body.removeChild(ta); done();
+    }
+  }
+  function parseVariantLabel(p, label){
+    if (!label) return null;
+    var vars = prodVariants(p);
+    for (var i = 0; i < vars.length; i++)
+      if (variantLabel(vars[i]) === label) return vars[i];
+    var parts = String(label).split(" · ");
+    if (parts.length > 1) return { color: parts[0], size: parts.slice(1).join(" · ") };
+    for (var j = 0; j < vars.length; j++)
+      if (vars[j].size === label) return { color: "", size: label };
+    return { color: label, size: "" };
+  }
+  function reorder(o){
+    var items = Array.isArray(o.items) ? o.items : [];
+    var added = 0, unavailable = [];
+    items.forEach(function(it){
+      var p = byId(it.id);
+      if (!p || !effectiveInStock(p)){ unavailable.push(it.name || "Product"); return; }
+      addToCart(p.id, +it.qty || 1, parseVariantLabel(p, it.variant));
+      added++;
+    });
+    if (!added){
+      toast("Dukkho — ei order er product gula ekhon stock-e nai / paoa jacche na.");
+      return;
+    }
+    toast(unavailable.length
+      ? added + "ti product cart-e add hoyeche. Stock nai: " + unavailable.join(", ")
+      : "Sob product cart-e add hoyeche — checkout korun!");
+    closeAll(); renderCart();
+    $("cartDrawer").classList.add("show"); $("cartDrawer").setAttribute("aria-hidden", "false");
+    $("overlay").classList.add("show"); document.body.style.overflow = "hidden";
+    document.body.classList.add("modal-open");
+  }
+  $("myOrdersList").addEventListener("click", function(e){
+    var toggle = e.target.closest("[data-order-toggle]");
+    if (toggle){
+      var detail = toggle.closest(".my-order").querySelector(".order-detail");
+      detail.hidden = !detail.hidden;
+      toggle.setAttribute("aria-expanded", String(!detail.hidden));
+      toggle.textContent = detail.hidden ? "Details Dekhun" : "Details Lukano";
+      return;
+    }
+    var copy = e.target.closest("[data-copy-order]");
+    if (copy){ copyOrderId(copy.getAttribute("data-copy-order"), copy); return; }
+    var re = e.target.closest("[data-reorder]");
+    if (re){
+      var o = myOrders[+re.getAttribute("data-reorder")];
+      if (o) reorder(o);
+    }
+  });
+
+  /* ---------- Profile wishlist ---------- */
+  function renderProfileWishlist(){
+    var box = $("profWishlist"); if (!box) return;
+    $("profWishCount").textContent = Object.keys(wishlist).length;
+    var items = Object.keys(wishlist).map(function(id){ return byId(id); }).filter(Boolean);
+    if (!items.length){
+      box.innerHTML = '<p class="note">Wishlist khali. Shop theke pochonder product-e heart chap dile ekhane save thakbe.</p>'
+        + '<a class="btn btn-gold" href="#shop" data-close style="width:100%">Shop Dekhun</a>';
+      return;
+    }
+    box.innerHTML = items.map(function(p){
+      var inStk = effectiveInStock(p);
+      return '<div class="prof-wish-item"><img src="' + esc(prodImages(p)[0]) + '" alt="' + esc(p.name) + '" loading="lazy" decoding="async">'
+        + '<div class="grow"><h4>' + esc(p.name) + '</h4>'
+        + '<div class="admin-meta">' + (p.price == null ? "Inbox for price" : money(p.price))
+        + " · " + (inStk ? "In Stock" : "Out of Stock") + '</div></div>'
+        + '<div class="admin-actions">'
+        +   '<button class="btn btn-gold btn-sm" data-prof-wish-cart="' + esc(p.id) + '" type="button"' + (inStk ? "" : " disabled") + '>Cart-e Nin</button>'
+        +   '<button class="btn btn-ghost btn-sm" data-prof-wish-remove="' + esc(p.id) + '" type="button">Soran</button>'
+        + '</div></div>';
+    }).join("");
+  }
+  $("profWishlist").addEventListener("click", function(e){
+    var cartBtn = e.target.closest("[data-prof-wish-cart]");
+    if (cartBtn){
+      var p = byId(cartBtn.getAttribute("data-prof-wish-cart"));
+      if (!p) return;
+      if (prodVariants(p).length){
+        closeAll(); openProduct(p.id);
+        toast("Age color/size choose korun, tarpor cart-e nin");
+        return;
+      }
+      addToCart(p.id, 1);
+      toggleWish(p.id); /* wishlist theke soriye cart-e neya holo */
+      toast("Cart-e neya hoyeche");
+      return;
+    }
+    var rm = e.target.closest("[data-prof-wish-remove]");
+    if (rm) toggleWish(rm.getAttribute("data-prof-wish-remove"));
+  });
+
+  /* ---------- Account: password change ---------- */
+  function cpMsg(msg, ok){
+    var el = $("cpMsg"); el.textContent = msg; el.hidden = !msg;
+    el.style.color = ok ? "var(--green)" : "var(--red)";
+  }
+  $("changePassForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    if (!sb || !currentUser){ cpMsg("Age login korun.", false); return; }
+    var pass = $("cpNewPass").value, confirm = $("cpConfirmPass").value;
+    var ok = true;
+    ok = setInvalid("cp-new", pass.length < 6) && ok;
+    ok = setInvalid("cp-confirm", pass !== confirm) && ok;
+    if (!ok){ cpMsg("Password gula check kore abar din.", false); return; }
+    var btn = $("cpSaveBtn"); btn.disabled = true; btn.textContent = "Change hocche…";
+    sb.auth.updateUser({ password: pass }).then(function(res){
+      btn.disabled = false; btn.textContent = "Password Change Korun";
+      if (res.error){
+        cpMsg(friendlyError(res.error, "Password change hoyni — abar try korun."), false);
+        return;
+      }
+      $("cpNewPass").value = ""; $("cpConfirmPass").value = "";
+      cpMsg("✓ Password change hoyeche. Porer bar notun password diye login korun.", true);
+      toast("Password change hoyeche");
+    }).catch(function(){
+      btn.disabled = false; btn.textContent = "Password Change Korun";
+      cpMsg("Password change hoyni — internet check kore abar try korun.", false);
+    });
+  });
 
   /* ================= ABANDONED CART REMINDER ================= */
   function maybeShowCartReminder(){
@@ -4051,7 +4727,7 @@ var DEFAULT_PRODUCTS = [
       setCurrentUser(u);
       if (u && !isAdminUser(u)){
         closeAll(); openAccount();
-        toast("Apni customer account-e login kora — admin panel sudhu shop owner er jonno. Ekhane My Orders dekhun.");
+        toast("Apni customer account-e login kora — admin panel sudhu shop owner er jonno. Ekhane apnar Profile dekhun.");
         return;
       }
       showAdminView();
@@ -4077,7 +4753,7 @@ var DEFAULT_PRODUCTS = [
       }
       if (!isAdminUser(res.data.user)){
         setCurrentUser(res.data.user);
-        err.textContent = "Eta customer account — admin panel sudhu shop owner (" + ADMIN_EMAIL + ") er jonno. Apnar order dekhte uporer account button-e My Orders dekhun.";
+        err.textContent = "Eta customer account — admin panel sudhu shop owner (" + ADMIN_EMAIL + ") er jonno. Apnar order dekhte uporer account button-e Profile khulun.";
         err.hidden = false;
         return;
       }
